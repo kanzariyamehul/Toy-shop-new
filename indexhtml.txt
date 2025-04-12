@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+        }
+        .product-list {
+            margin: 20px;
+        }
+        .product-item {
+            background-color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .product-item img {
+            max-width: 100px;
+            margin-right: 20px;
+        }
+        .product-info {
+            display: inline-block;
+            vertical-align: top;
+        }
+        .product-info h4 {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Admin Panel - Home</h1>
+</header>
+
+<div class="product-list" id="product-list">
+    <!-- Dynamically added products will appear here -->
+</div>
+
+<script>
+// Function to load products from local storage and display them on the home page
+function loadProducts() {
+    const products = JSON.parse(localStorage.getItem("cart")) || [];
+    const productList = document.getElementById("product-list");
+    productList.innerHTML = '';
+
+    products.forEach(product => {
+        const productItem = document.createElement("div");
+        productItem.classList.add("product-item");
+
+        productItem.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+            <div class="product-info">
+                <h4>${product.name}</h4>
+                <p>Price: ${product.price}</p>
+            </div>
+        `;
+        
+        productList.appendChild(productItem);
+    });
+}
+
+// Load products on page load
+loadProducts();
+</script>
+
+</body>
+</html>

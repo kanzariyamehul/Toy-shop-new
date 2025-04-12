@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Product - Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #e8f0f2;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            display: flex;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            background-color: #ff6f61;
+            color: white;
+            width: 220px;
+            height: 100vh;
+            padding-top: 20px;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            width: 100%;
+            text-align: center;
+            background-color: #ff6f61;
+            margin: 5px 0;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: #d81b60;
+        }
+
+        /* Main content area */
+        .content {
+            margin-left: 240px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: calc(100% - 240px);
+        }
+
+        .content h1 {
+            color: #ff6f61;
+        }
+
+        .form-container {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .form-container input {
+            padding: 10px;
+            margin: 10px;
+            width: 300px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .form-container button {
+            background-color: #ff6f61;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .form-container button:hover {
+            background-color: #d81b60;
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: #ff6f61;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- Sidebar Navigation -->
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+	<a href="index.html">Home Page</a>
+    <a href="insert.html">Insert Page</a>
+    <a href="update.html">Update Page</a>
+    <a href="delete.html">Delete Page</a>
+</div>
+
+<!-- Main Content -->
+<div class="content">
+    <h1>Delete Product</h1>
+
+    <!-- Form to delete product -->
+    <div class="form-container">
+        <form id="delete-form">
+            <label for="product-id">Product ID (index):</label>
+            <input type="number" id="product-id" required><br/>
+
+            <button type="submit">Delete Product</button>
+        </form>
+    </div>
+</div>
+
+<!-- Footer -->
+
+<script>
+// Handle form submission to delete a product
+document.getElementById("delete-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const id = document.getElementById("product-id").value;
+
+    let products = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if (products[id]) {
+        products.splice(id, 1);
+        localStorage.setItem("cart", JSON.stringify(products));
+
+        alert("Product deleted successfully!");
+        window.location.href = "index.html"; // Redirect to the home page
+    } else {
+        alert("Product not found!");
+    }
+});
+</script>
+
+</body>
+</html>

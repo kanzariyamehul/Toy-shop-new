@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Magic Toy World</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent1: #FFE66D;
+            --accent2: #7A5CFA;
+            --light: #F7FFF7;
+            --dark: #2F3542;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent2));
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        nav {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px 0;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Filter Section */
+        .filters {
+            background-color: white;
+            padding: 20px 5%;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-container {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-group select {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-family: 'Nunito', sans-serif;
+            cursor: pointer;
+        }
+
+        /* Products Grid */
+        .products-container {
+            padding: 20px 5%;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: var(--accent2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .product-details {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .product-rating {
+            color: var(--accent1);
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--accent2);
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent1);
+            color: var(--dark);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .like-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .like-button i {
+            color: var(--primary);
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .like-button:hover {
+            transform: scale(1.1);
+        }
+
+        .like-button.liked i {
+            color: var(--primary);
+            animation: likeAnimation 0.3s ease-in-out;
+        }
+
+        @keyframes likeAnimation {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 5% 20px;
+            margin-top: 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--accent1);
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent1);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search-bar {
+                width: 100%;
+                margin: 15px 0;
+            }
+
+            .filter-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        /* Add new payment method styles */
+        .payment-options {
+            margin-top: 20px;
+            padding: 20px;
+            border-top: 1px solid #eee;
+            background: var(--light);
+            border-radius: 15px;
+        }
+
+        .payment-options h4 {
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        .payment-method img {
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .payment-method span {
+            font-size: 14px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .payment-method:hover {
+            border-color: var(--accent2);
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .payment-method.active {
+            border-color: var(--accent2);
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .payment-method .check-mark {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent2);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .payment-method.active .check-mark {
+            display: flex;
+        }
+
+        .installment-options {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #eee;
+        }
+
+        .installment-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .installment-option:hover {
+            background: var(--light);
+        }
+
+        .installment-option input[type="radio"] {
+            accent-color: var(--accent2);
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(78, 205, 196, 0.1);
+            border-radius: 8px;
+            color: var(--secondary);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="top-bar">
+        <a href="home.html" class="logo">
+            <img src="https://cdn-icons-png.flaticon.com/512/3082/3082060.png" alt="Magic Toy World Logo">
+            <h1>Magic Toy World</h1>
+        </a>
+        
+        <div class="search-bar">
+            <input type="text" placeholder="Search for toys...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="cart-icon">
+            <a href="cart.html" style="color: white; font-size: 24px;">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </a>
+        </div>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="product.html">Shop</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="filters">
+    <div class="filter-container">
+        <div class="filter-group">
+            <label>Category:</label>
+            <select>
+                <option>All Categories</option>
+                <option>Educational Toys</option>
+                <option>Action Figures</option>
+                <option>Board Games</option>
+                <option>Stuffed Animals</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label>Age Range:</label>
+            <select>
+                <option>All Ages</option>
+                <option>0-2 Years</option>
+                <option>3-5 Years</option>
+                <option>6-8 Years</option>
+                <option>9+ Years</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label>Sort By:</label>
+            <select>
+                <option>Featured</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Newest First</option>
+                <option>Best Selling</option>
+            </select>
+        </div>
+    </div>
+</section>
+
+<div class="products-container">
+    <div class="products-grid">
+        <!-- Soft Toy -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://th.bing.com/th/id/OIP.4RO3WZRfW8GBAQAH6n9lAQHaHa?w=198&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7" alt="Soft Toy">
+                <button class="like-button" onclick="toggleLike('Soft Toy', this)">
+                    <i class="far fa-heart"></i>
+                </button>
+                <span class="product-badge">Best Seller</span>
+            </div>
+            <div class="product-details">
+                <h3 class="product-title">Cuddly Soft Toy</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>(45 reviews)</span>
+                </div>
+                <p class="product-description">A cuddly soft toy perfect for children of all ages. Made with premium materials.</p>
+                <div class="product-price">$15.99</div>
+                <button class="add-to-cart" onclick="addToCart('Soft Toy', '$15.99', 'https://th.bing.com/th/id/OIP.4RO3WZRfW8GBAQAH6n9lAQHaHa?w=198&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7')">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Building Blocks -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://th.bing.com/th/id/OIP.3GOHnGreJp8dK7t8IFurxgAAAA?w=164&h=196&c=7&r=0&o=5&dpr=1.2&pid=1.7" alt="Building Blocks">
+                <button class="like-button" onclick="toggleLike('Building Blocks', this)">
+                    <i class="far fa-heart"></i>
+                </button>
+                <span class="product-badge">New</span>
+            </div>
+            <div class="product-details">
+                <h3 class="product-title">Creative Building Blocks</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span>(78 reviews)</span>
+                </div>
+                <p class="product-description">Colorful building blocks to inspire creativity and develop motor skills.</p>
+                <div class="product-price">$25.99</div>
+                <button class="add-to-cart" onclick="addToCart('Building Blocks', '$25.99', 'https://th.bing.com/th/id/OIP.3GOHnGreJp8dK7t8IFurxgAAAA?w=164&h=196&c=7&r=0&o=5&dpr=1.2&pid=1.7')">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Action Figure -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://th.bing.com/th/id/OIP.091c8urla4cAmRHDpmjxqQHaJQ?w=160&h=200&c=7&r=0&o=5&dpr=1.5&pid=1.7" alt="Action Figure">
+                <button class="like-button" onclick="toggleLike('Action Figure', this)">
+                    <i class="far fa-heart"></i>
+                </button>
+                <span class="product-badge">Popular</span>
+            </div>
+            <div class="product-details">
+                <h3 class="product-title">Superhero Action Figure</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span>(32 reviews)</span>
+                </div>
+                <p class="product-description">High-quality action figure with multiple points of articulation.</p>
+                <div class="product-price">$19.99</div>
+                <button class="add-to-cart" onclick="addToCart('Action Figure', '$19.99', 'https://th.bing.com/th/id/OIP.091c8urla4cAmRHDpmjxqQHaJQ?w=160&h=200&c=7&r=0&o=5&dpr=1.5&pid=1.7')">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Puzzle Game -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://th.bing.com/th/id/OIP.x39kvPEBikb7XbAUTZnHGAHaFj?rs=1&pid=ImgDetMain" alt="Educational Toy">
+                <button class="like-button" onclick="toggleLike('Educational Learning Set', this)">
+                    <i class="far fa-heart"></i>
+                </button>
+                <span class="product-badge">Sale</span>
+            </div>
+            <div class="product-details">
+                <h3 class="product-title">Educational Learning Set</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>(56 reviews)</span>
+                </div>
+                <p class="product-description">Interactive educational toy that makes learning fun and engaging.</p>
+                <div class="product-price">
+                    <span style="text-decoration: line-through; color: #999; margin-right: 10px;">$15.99</span>
+                    $12.99
+                </div>
+                <button class="add-to-cart" onclick="addToCart('Educational Toy', '$12.99', 'https://th.bing.com/th/id/OIP.x39kvPEBikb7XbAUTZnHGAHaFj?rs=1&pid=ImgDetMain')">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-section">
+            <h3>Shop</h3>
+            <ul>
+                <li><a href="#">New Arrivals</a></li>
+                <li><a href="#">Best Sellers</a></li>
+                <li><a href="#">Special Offers</a></li>
+                <li><a href="#">Gift Cards</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Customer Service</h3>
+            <ul>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Shipping Info</a></li>
+                <li><a href="#">Returns</a></li>
+                <li><a href="#">FAQ</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>About Us</h3>
+            <ul>
+                <li><a href="#">Our Story</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Store Locations</a></li>
+                <li><a href="#">Careers</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Connect With Us</h3>
+            <ul>
+                <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                <li><a href="#"><i class="fab fa-pinterest"></i> Pinterest</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="copyright">
+        <p>&copy; 2024 Magic Toy World. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    function addToCart(productName, price, imageUrl) {
+        // Create an object to store product details
+        let product = {
+            name: productName,
+            price: price,
+            image: imageUrl
+        };
+
+        // Retrieve existing cart from localStorage
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        // Add new product to the cart array
+        cart.push(product);
+
+        // Store the updated cart back to localStorage
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        // Update cart count
+        updateCartCount();
+
+        // Show success message
+        showNotification(productName + ' has been added to your cart!');
+    }
+
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        document.querySelector('.cart-count').textContent = cart.length;
+    }
+
+    function showNotification(message) {
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--accent2);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            animation: slideIn 0.5s ease-out;
+        `;
+        notification.textContent = message;
+
+        // Add animation keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Add to document
+        document.body.appendChild(notification);
+
+        // Remove after 3 seconds
+        setTimeout(() => {
+            notification.style.animation = 'slideOut 0.5s ease-in';
+            notification.addEventListener('animationend', () => {
+                notification.remove();
+            });
+        }, 3000);
+    }
+
+    function toggleLike(productName, button) {
+        // Get liked products from localStorage
+        let likedProducts = JSON.parse(localStorage.getItem("likedProducts")) || [];
+        
+        // Check if product is already liked
+        const isLiked = likedProducts.includes(productName);
+        
+        if (isLiked) {
+            // Remove from liked products
+            likedProducts = likedProducts.filter(name => name !== productName);
+            button.classList.remove('liked');
+            button.querySelector('i').className = 'far fa-heart';
+            showNotification(`${productName} removed from favorites`, 'var(--primary)');
+        } else {
+            // Add to liked products
+            likedProducts.push(productName);
+            button.classList.add('liked');
+            button.querySelector('i').className = 'fas fa-heart';
+            showNotification(`${productName} added to favorites`, 'var(--secondary)');
+        }
+        
+        // Save updated liked products to localStorage
+        localStorage.setItem("likedProducts", JSON.stringify(likedProducts));
+        
+        // Update likes count if displayed
+        updateLikesCount();
+    }
+
+    // Function to update likes count
+    function updateLikesCount() {
+        const likedProducts = JSON.parse(localStorage.getItem("likedProducts")) || [];
+        const likesCount = likedProducts.length;
+        
+        // You can add a likes counter to your UI here if needed
+        console.log(`Total liked items: ${likesCount}`);
+    }
+
+    // Function to initialize like buttons state
+    function initializeLikeButtons() {
+        const likedProducts = JSON.parse(localStorage.getItem("likedProducts")) || [];
+        const productCards = document.querySelectorAll('.product-card');
+        
+        productCards.forEach(card => {
+            const productName = card.querySelector('.product-title').textContent;
+            const likeButton = card.querySelector('.like-button');
+            
+            if (likedProducts.includes(productName)) {
+                likeButton.classList.add('liked');
+                likeButton.querySelector('i').className = 'fas fa-heart';
+            }
+        });
+    }
+
+    // Initialize everything on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        updateCartCount();
+        initializeLikeButtons();
+        updateLikesCount();
+    });
+
+    function selectPayment(method) {
+        // Remove active class from all payment methods
+        document.querySelectorAll('.payment-method').forEach(pm => {
+            pm.classList.remove('active');
+        });
+        
+        // Add active class to selected method
+        const selectedMethod = document.querySelector(`.payment-method[onclick*="${method}"]`);
+        if (selectedMethod) {
+            selectedMethod.classList.add('active');
+        }
+
+        // Save selected payment method
+        localStorage.setItem('selectedPaymentMethod', method);
+
+        // Show notification
+        showNotification(`Payment method updated to ${method.replace('-', ' ')}`, 'var(--secondary)');
+
+        // Update installment options visibility based on payment method
+        const installmentOptions = document.querySelector('.installment-options');
+        installmentOptions.style.display = (method === 'credit-card') ? 'block' : 'none';
+    }
+
+    // Initialize payment method on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedMethod = localStorage.getItem('selectedPaymentMethod');
+        if (savedMethod) {
+            selectPayment(savedMethod);
+        } else {
+            // Default to credit card
+            selectPayment('credit-card');
+        }
+    });
+</script>
+
+</body>
+</html>
